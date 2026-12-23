@@ -1,0 +1,107 @@
+
+/* 1. Use a more-intuitive box-sizing model */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+*:not(dialog) {
+  margin: 0;
+}
+
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+body {
+  /* 4. Increase line-height */
+  line-height: 1.5;
+  /* 5. Improve text rendering */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 6. Improve media defaults */
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 7. Inherit fonts for form controls */
+input, button, textarea, select {
+  font: inherit;
+}
+
+/* 8. Avoid text overflows */
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+/* 9. Improve line wrapping */
+p {
+  text-wrap: pretty;
+}
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+
+/*
+  10. Create a root stacking context
+*/
+#root, #__next {
+  isolation: isolate;
+}
+
+
+/*CODICE DI SARA*/
+
+
+h1 {font-family: "Metamorphous", serif; font-weight: 400; font-style: normal; font-size: 5rem; line-height: 1; margin-bottom: 3rem;}
+h2 {font-size: 2rem; margin: auto auto 3rem auto;}
+p {font-size: 1rem; margin: 1rem auto;}
+p.special {font-style: italic; font-size: 2rem; margin: 3rem auto;}
+
+body { font-family: "Metamorphous", serif; font-weight: 400; font-style: normal;}
+
+.mappaBg {background-image: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.1)), url(mappa-realm.jpg); height: 100vh; width: 100%; background-repeat: no-repeat; background-size: cover;}
+.indexBg {background-image: linear-gradient(to bottom, rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url(mappa-bg.jpg); background-size: cover; height: 100vh;}
+.indexCount {background-image: linear-gradient(to bottom, rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url("https://unsplash.com/it/foto/schizzo-della-mappa-geografica-HA0Rgl-ISko"); background-size: cover; height: 100vh;}
+.general {display: flex; justify-content: center; align-items: center; flex-direction: column; color: #fff; text-align: center;}
+.container {width: 100%; max-width: 1000px; padding: 2rem;}
+.ctaMain {padding: 1rem 2rem; margin: 2rem auto; color: #fff; background-color: rgb(145, 145, 90); text-decoration: none; text-transform: uppercase; font-weight: 900;}
+
+.pointer::before {content: ""; display: block; background-color: #ddc09e; height: 1.5rem; width: 1.5rem; border-radius: 100%;  box-shadow: 0px 0px 1px 1px rgba(231, 172, 94, 0.2);}
+.pointer:hover, .ctaDomanda:hover {cursor: pointer;}
+.pulse:before {animation: pulse-animation 1s infinite;}
+.step {width: 100%;}
+.popup {
+    background-image: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.3)), url(old-paper.png); background-size: cover; padding: 2rem; box-shadow: 0 0 15rem 0 rgb(29, 29, 1); width: 100%; max-width: 1000px; border-radius: 1rem; width: 100%; height: auto; text-align: center; position: absolute; top: 5%; left: -5%; display: block; z-index: 100;}
+
+.popup h2 {margin-bottom: 1rem;} .popup p {margin: auto;}
+.ctaDomanda {font-weight: 900; padding: 1rem 2rem; margin: 2rem auto; background-color: #000; color: rgb(202, 157, 89); display: inline-block;}
+.domandaHidden, .popup {display: none;}
+
+#step1 {position: fixed; top: 13%; left: 10%;}
+#step2 {position: fixed; top: 29%; left: 25%;}
+#step3 {position: fixed; top: 50%; left: 36.5%;}
+#step4 {position: fixed; top: 47%; left: 15.5%;}
+#step5 {position: fixed; top: 56%; left: 50%;}
+#step6 {position: fixed; top: 34%; left: 47%;}
+#step7 {position: fixed; top: 12%; left: 41.5%;}
+#step8 {position: fixed; top: 21%; left: 68%;}
+#step9 {position: fixed; top: 40%; left: 62%;}
+#step10 {position: fixed; top: 35.5%; left: 79%;}
+#step11 {position: fixed; top: 63%; left: 72.5%;}
+#step12 {position: fixed; top: 83%; left: 86.5%;}
+
+
+@keyframes pulse-animation {
+  0% {
+    box-shadow: 0 0 0 0px rgba(231, 172, 94, 0.2);
+  }
+  100% {
+    box-shadow: 0 0 0 20px rgba(231, 172, 94, 0.2);
+  }
+}

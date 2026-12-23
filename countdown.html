@@ -1,0 +1,71 @@
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Benvenuta Valentina</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Metamorphous&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Metamorphous&display=swap" rel="stylesheet">
+
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="indexCount general">
+        <div class="container">
+            <p>Mancano <span id="countDays"></span> giorni e <span id="countDown"></span> ore.</p>
+            <p>L'avventura sta arrivando.</p>
+            <p>Sei pronta?</p>
+        </div>
+    </div>
+
+    
+
+    <script>
+(function () {
+const targetDate = new Date('2026-12-29T00:00:00');
+ 
+function updateCountdown() {
+const now = new Date();
+const diff = targetDate - now;
+ 
+const countDays = document.getElementById('countDays');
+const countDown = document.getElementById('countDown');
+ 
+if (diff <= 0) {
+if (countDays) countDays.textContent = '0';
+if (countDown) countDown.textContent = '00:00:00';
+clearInterval(interval);
+return;
+}
+ 
+// Giorni rimanenti
+const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+ 
+// Ore, minuti e secondi residui
+const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+const minutes = Math.floor((diff / (1000 * 60)) % 60);
+const seconds = Math.floor((diff / 1000) % 60);
+ 
+if (countDays) {
+countDays.textContent = days;
+}
+ 
+if (countDown) {
+countDown.textContent =
+String(hours).padStart(2, '0') + ':' +
+String(minutes).padStart(2, '0') + ':' +
+String(seconds).padStart(2, '0');
+}
+}
+ 
+updateCountdown();
+const interval = setInterval(updateCountdown, 1000);
+})();
+</script>
+    
+</body>
+</html>
